@@ -5,8 +5,15 @@
 Part of [SigmaOS](https://github.com/AaryanSinghChauhan09/Sigma).
 
 ## Usage
-```bash
-sigmaos-jupyter --help
+```sh
+usage: sigmaos-jupyter <command> [args]
+commands:
+  kernel add <id> <name> <language>
+  kernel exec <id>               execute one cell on a kernel
+  kernel shutdown <id>
+  kernels
+  session add <id> <notebook> <kernel-id>
+  sessions                       active session count
 ```
 
 ## License
