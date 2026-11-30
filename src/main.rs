@@ -3,8 +3,8 @@
 //! Backed by `sigmaos_jupyter::JupyterManager`.
 //! Kernels + sessions persist as JSON under `$XDG_STATE_HOME/sigmaos/jupyter.json`.
 
-use sigmaos_jupyter::{JupyterKernel, JupyterManager, JupyterSession, KernelLanguage};
 use serde::{Deserialize, Serialize};
+use sigmaos_jupyter::{JupyterKernel, JupyterManager, JupyterSession, KernelLanguage};
 use std::env;
 use std::fs;
 use std::path::PathBuf;
@@ -20,7 +20,9 @@ fn state_path() -> PathBuf {
     let base = env::var_os("XDG_STATE_HOME")
         .map(PathBuf::from)
         .unwrap_or_else(|| {
-            let mut p = env::var_os("HOME").map(PathBuf::from).unwrap_or_else(|| PathBuf::from("/tmp"));
+            let mut p = env::var_os("HOME")
+                .map(PathBuf::from)
+                .unwrap_or_else(|| PathBuf::from("/tmp"));
             p.push(".local/state");
             p
         });
@@ -93,7 +95,9 @@ fn main() {
                     return Err("usage: sigmaos-jupyter kernel add <id> <name> <language>".into());
                 }
                 let k = JupyterKernel::new(&args[2], &args[3], parse_lang(&args[4])?);
-                manager(&state)?.start_kernel(k.clone()).map_err(|e| e.to_string())?;
+                manager(&state)?
+                    .start_kernel(k.clone())
+                    .map_err(|e| e.to_string())?;
                 state.kernels.retain(|x| x.kernel_id != k.kernel_id);
                 state.kernels.push(k);
                 save(&state)?;
@@ -129,15 +133,30 @@ fn main() {
             ("kernels", _) => {
                 let m = manager(&state)?;
                 for k in m.list_kernels() {
-                    println!("{} [{}] {} {:?} exec={}", k.kernel_id, format!("{:?}", k.language), k.name, k.state, k.execution_count);
+                    println!(
+                        "{} [{}] {} {:?} exec={}",
+                        k.kernel_id,
+                        format!("{:?}", k.language),
+                        k.name,
+                        k.state,
+                        k.execution_count
+                    );
                 }
             }
             ("session", "add") => {
                 if args.len() != 5 {
-                    return Err("usage: sigmaos-jupyter session add <id> <notebook> <kernel-id>".into());
+                    return Err(
+                        "usage: sigmaos-jupyter session add <id> <notebook> <kernel-id>".into(),
+                    );
                 }
-                let s = JupyterSession { session_id: args[2].clone(), notebook_path: args[3].clone(), kernel_id: args[4].clone() };
-                manager(&state)?.create_session(s.clone()).map_err(|e| e.to_string())?;
+                let s = JupyterSession {
+                    session_id: args[2].clone(),
+                    notebook_path: args[3].clone(),
+                    kernel_id: args[4].clone(),
+                };
+                manager(&state)?
+                    .create_session(s.clone())
+                    .map_err(|e| e.to_string())?;
                 state.sessions.retain(|x| x.session_id != s.session_id);
                 state.sessions.push(s);
                 save(&state)?;
