@@ -140,4 +140,66 @@ mod tests {
         // Assert
         assert!(matches!(result, Err(JupyterError::KernelNotFound(_))));
     }
+
+    #[test]
+    fn test_kernel_shutdown_blocks_execute_aaa() {
+        // Arrange
+        let mut k = JupyterKernel::new("k9", "python3", KernelLanguage::Python);
+        k.shutdown();
+        // Act / Assert
+        assert_eq!(k.state, KernelState::Dead);
+        assert!(k.execute().is_err());
+    }
+
+    #[test]
+    fn test_execute_increments_count_monotonically_aaa() {
+        // Arrange
+        let mut k = JupyterKernel::new("k10", "ir", KernelLanguage::R);
+        k.mark_idle();
+        // Act
+        let n1 = k.execute().unwrap();
+        let n2 = k.execute().unwrap();
+        // Assert
+        assert_eq!(n1, 1);
+        assert_eq!(n2, 2);
+        assert_eq!(k.state, KernelState::Idle);
+    }
+
+    #[test]
+    fn test_create_session_success_aaa() {
+        // Arrange
+        let mut mgr = JupyterManager::new();
+        mgr.start_kernel(JupyterKernel::new("k1", "python3", KernelLanguage::Python)).unwrap();
+        let s = JupyterSession { session_id: "s1".into(), notebook_path: "/nb.ipynb".into(), kernel_id: "k1".into() };
+        // Act
+        mgr.create_session(s).unwrap();
+        // Assert
+        assert_eq!(mgr.active_sessions(), 1);
+    }
+
+    #[test]
+    fn test_get_kernel_not_found_aaa() {
+        // Arrange
+        let mgr = JupyterManager::new();
+        // Act / Assert
+        assert!(matches!(mgr.get_kernel("nope"), Err(JupyterError::KernelNotFound(_))));
+    }
+
+    #[test]
+    fn test_kernel_initial_state_aaa() {
+        // Arrange / Act
+        let k = JupyterKernel::new("k2", "python3", KernelLanguage::Python);
+        // Assert
+        assert_eq!(k.state, KernelState::Starting);
+        assert_eq!(k.execution_count, 0);
+    }
+
+    #[test]
+    fn test_kernel_language_values_aaa() {
+        // Arrange / Assert
+        assert_eq!(KernelLanguage::Python, KernelLanguage::Python);
+        assert_eq!(KernelLanguage::Julia, KernelLanguage::Julia);
+        assert_ne!(KernelLanguage::R, KernelLanguage::Rust);
+    }
+
 }
