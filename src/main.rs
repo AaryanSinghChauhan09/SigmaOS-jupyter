@@ -134,12 +134,8 @@ fn main() {
                 let m = manager(&state)?;
                 for k in m.list_kernels() {
                     println!(
-                        "{} [{}] {} {:?} exec={}",
-                        k.kernel_id,
-                        format!("{:?}", k.language),
-                        k.name,
-                        k.state,
-                        k.execution_count
+                        "{} [{:?}] {} {:?} exec={}",
+                        k.kernel_id, k.language, k.name, k.state, k.execution_count
                     );
                 }
             }
