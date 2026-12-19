@@ -1,6 +1,6 @@
 ---
 name: sigmaos-jupyter-maintenance
-description: Maintain SigmaOS-jupyter (system): Jupyter kernel and session management for SigmaOS
+description: "Maintain SigmaOS-jupyter (system): Jupyter kernel and session management for SigmaOS"
 ---
 
 # SigmaOS-jupyter Maintenance & Parity Skill
