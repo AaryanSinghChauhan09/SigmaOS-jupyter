@@ -6,7 +6,7 @@ Jupyter kernel and session management for SigmaOS
 
 SigmaOS-jupyter is a SigmaOS component. **Category:** notebooks
 
-**Provides:** (none declared)
+**Provides:** `sigmaos-jupyter`
 
 **Depends on:** (none)
 

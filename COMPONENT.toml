@@ -4,5 +4,9 @@ version = "0.1.0"
 category = "notebooks"
 description = "Jupyter kernel and session management for SigmaOS"
 
+[contract]
+provides = ["sigmaos-jupyter"]
+depends_on = []
+
 [maturity]
 status = "implemented"
