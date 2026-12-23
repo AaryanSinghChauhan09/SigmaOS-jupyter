@@ -9,4 +9,4 @@ provides = ["sigmaos-jupyter"]
 depends_on = []
 
 [maturity]
-status = "implemented"
+status = "Implemented"
