@@ -1,7 +1,7 @@
 [component]
 name = "SigmaOS-jupyter"
 version = "0.1.0"
-category = "notebooks"
+category = "Data Tools"
 description = "Jupyter kernel and session management for SigmaOS"
 language = "rust"
 license = "GPL-3.0-or-later"
